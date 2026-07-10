@@ -12,6 +12,18 @@ def order_methods():
     return OrderMethods(f'{BASE_URL}{ORDERS_URL}')
 
 @pytest.fixture
+def cleanup_courier_data(courier_methods):
+    courier_data = {"login": None, "password": None}
+    
+    yield courier_data
+
+    courier_login = courier_data.get("login")
+    courier_password =  courier_data.get("password")
+    if courier_login and courier_password:
+        courier_methods.delete_courier_by_login_password(
+            courier_data['login'], courier_data['password'])
+ 
+@pytest.fixture
 def new_courier(courier_methods):
     courier_data, response = courier_methods.create_new_courier()
 

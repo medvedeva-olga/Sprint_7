@@ -34,6 +34,7 @@ class OrderMethods:
         return response
   
     @staticmethod
+    @allure.step('Сгенерировать данные заказа')
     def generate_order_data():
         return {
             "firstName": helpers.generate_random_string(10),
@@ -47,6 +48,7 @@ class OrderMethods:
             "color": random.choice(data.COLOR_VARIANTS)}
     
     @staticmethod
+    @allure.step('Сравнить данные, полученные с сервера, с ожидаемыми')
     def check_order_response(response, expected_order_data):
         response_order_data = response.json()["order"]
         response_order_data["deliveryDate"] = helpers.get_date(response_order_data["deliveryDate"]) 

@@ -2,7 +2,7 @@ import allure
 
 class TestGetOrders:
 
-    @allure.title('В тело ответа возвращается список заказов')
+    @allure.title('Получение списка всех заказов - успех')
     def test_get_orders_returns_orders_list(self, order_methods):
         response = order_methods.get_orders()
 

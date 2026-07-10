@@ -4,4 +4,3 @@ COLOR_VARIANTS = [
     ["BLACK", "GREY"],
     []
 ]
-

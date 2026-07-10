@@ -15,6 +15,7 @@ class CourierMethods:
         return params, response
 
     @staticmethod
+    @allure.step('Сгенерировать данные курьера')
     def generate_courier_data():
         return {
             "login": helpers.generate_login(),
@@ -28,16 +29,18 @@ class CourierMethods:
         response = requests.delete(api_url)
         return response
 
+    @allure.step('Удалить курьера по логину и паролю')
     def delete_courier_by_login_password(self, login, password):
         response = self.login_courier_with_login_password(login, password)
         if response.status_code == 200 and "id" in response.json():
             return self.delete_courier(response.json()['id'])
 
-    @allure.step('Авторизовать курьера')
+    @allure.step('Авторизовать курьера с набором данных')
     def login_courier(self, payload):
         response = requests.post(f'{self.url}login', data=payload)
         return response 
         
+    @allure.step('Авторизовать курьера с логином и паролем')
     def login_courier_with_login_password(self, login, password):
         payload = {
             "login": login,
